@@ -5,22 +5,23 @@ project.
 
 ## The University of Manchester
 
-  * Andrey Rodchenko
+  * [Andrey Rodchenko](https://github.com/arodchen)
   * Andy Nisbet
-  * Christos Kotselidis
-  * Foivos Zakkak
+  * [Christos Kotselidis](https://github.com/kotselidis)
+  * [Foivos Zakkak](https://github.com/zakkak)
 
 ## Oracle Labs
 
 ### Oracle Labs members who contributed to Maxine:
 
-  * Laurent Daynes
+  * [Laurent Daynes](https://github.com/ldaynes)
   * Michael Haupt
-  * Mick Jordan
-  * Doug Simon
+  * [Michael Van De Vanter](https://github.com/mlvdv)
+  * [Mick Jordan](https://github.com/mickjordan)
+  * [Doug Simon](https://github.com/dougxc)
   * Michael Van De Vanter
-  * Christian Wimmer
-  * Thomas Würthinger
+  * [Christian Wimmer](https://github.com/christianwimmer)
+  * [Thomas Würthinger](https://github.com/thomaswue)
   * Ben Titzer
   * Paul Caprioli
   * Bernd Mathiske (Principal Investigator, 2005 - 2008)
@@ -35,21 +36,21 @@ Maxine would not be where it is today without the valuable input of these intern
 | Christian Häubl | Johannes Kepler U. Linz | winter 2012 | Profile feedback for Graal |
 | Arian Treffer | HPI Potsdam | summer 2011 | object models for dynamic languages |
 | Tobias Pape | HPI Potsdam | summer 2011 | execution models for dynamic languages |
-| Gilles Duboscq | Johannes Kepler U. Linz | summer 2011 | Graal |
+| [Gilles Duboscq](https://github.com/gilles-duboscq) | Johannes Kepler U. Linz | summer 2011 | Graal |
 | Sameer Kulkarni | U. Delaware | summer 2011 | machine learning for code optimization |
 | Du Li | U. Nebraska Lincoln | fall 2010 | VM support for analysis |
-| Lukas Stadler | Johannes Kepler U. Linz | summer 2010 | C1X Hotspot integration |
+| [Lukas Stadler](https://github.com/lukasstadler) | Johannes Kepler U. Linz | summer 2010 | C1X Hotspot integration |
 | Michael Duller | ETH Zürich | summer 2010 | De-opt |
 | Puneet Lakhina | UC Santa Barbara | summer 2010 | Maxine Virrtual Edition |
-| Thomas Würthinger | Johannes Kepler U. Linz | summer 2009 | C1X and XIR |
+| [Thomas Würthinger](https://github.com/thomaswue) | Johannes Kepler U. Linz | summer 2009 | C1X and XIR |
 | Marcelo Cintra | UC Irvine | summer 2009 | interpreter and verifier for IR of C1X |
 | Hannes Payer | U. Salzburg | summer 2009 | safepoint synchronization, relocatable watchpoints and GC support in the The Maxine Inspector, immortal memory, TLABs |
 | Michael Bebenita | UC Irvine | summer 2008 | trace compilation |
 | Abdulaziz Ghuloum | Indiana U. Bloomington | summer 2008 | performance analysis, compiler optimizations |
 | Yi Guo | Rice | summer 2008 | performance analysis, compiler optimizations |
-| Christos Kotselidis | U. Manchester | summer 2008 | generational garbage collection (Beltway) |
+| [Christos Kotselidis](https://github.com/kotselidis) | U. Manchester | summer 2008 | generational garbage collection (Beltway) |
 | Karthik Manivannan | UC Irvine | summer 2008 | generational garbage collection (Beltway) |
-| Thomas Würthinger | Johannes Kepler U. Linz | summer 2008 | IR visualization, Inspector GUI |
+| [Thomas Würthinger](https://github.com/thomaswue) | Johannes Kepler U. Linz | summer 2008 | IR visualization, Inspector GUI |
 | Aritra Bandyopadhyay | Colorado State U. | summer 2008 | IR visualization, Inspector GUI, array bounds checking |
 | Simon Wilkinson | U. Manchester | spring 2008 | multiple modal object monitor implementations for thread synchronization, including biased-locking |
 | Sunil Soman | UC Santa Barbara | winter 2007/2008 | safepoint mechanism debugging, semispace GC |
