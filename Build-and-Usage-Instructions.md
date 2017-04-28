@@ -398,4 +398,4 @@ contains a loop (or a system call that will cause the thread to reach a
 safepoint).
 
 The data is output using the Maxine log mechanism, so can be captured in
-a file by setting the MAXINE_LOG_FILE environment variable.
+a file by setting the `MAXINE_LOG_FILE` environment variable.
