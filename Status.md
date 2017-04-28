@@ -4,8 +4,8 @@
 
 Maxine VM is tested against
 the [SPECjvm2008](https://www.spec.org/jvm2008/)
-and [DaCapo-9.12-bach](http://dacapobench.org/) benchmark suites.  The
-following tables show the status of each benchmark on each supported
+and [DaCapo-9.12-bach](http://dacapobench.org/) benchmark suites.  
+The following tables show the status of each benchmark on each supported
 platform.
 
 ### SpecJVM2008
