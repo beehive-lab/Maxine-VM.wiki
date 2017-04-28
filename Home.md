@@ -4,7 +4,7 @@
 
   * [Team](./People), [Publications](#publications), [FAQ](./FAQ)
   * [Contributing](#contributing-to-maxine)
-  * [Download, Build & Run](./Build-and-Usage-Instructions), [Platforms]()
+  * [Download, Build & Run](./Build-and-Usage-Instructions)
   * [Status](), [Bugs](), [Mailing List](), [Testing](), [Profiling](),
 	[Virtual Machine Level Analysis]()
   * IDEs: [Eclipse](), [Netbeans](), [IntelliJ]()
