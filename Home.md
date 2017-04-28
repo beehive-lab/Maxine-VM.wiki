@@ -2,7 +2,7 @@
 
 ## Quick Link Summary
 
-  * [Team](./People), [Publications](#publications), [FAQ](./FAQ)
+  * [Team](./People), [Publications](./Publications), [FAQ](./FAQ)
   * [Contributing](#contributing-to-maxine)
   * [Download, Build & Run](./Build-and-Usage-Instructions)
   * [Status](), [Bugs](), [Mailing List](), [Testing](), [Profiling](),
@@ -28,7 +28,7 @@ is written entirely in Java, completely compatible with modern Java IDEs
 and the standard JDK, features a modular architecture that permits
 alternate implementations of subsystems such as GC and compilation to be
 plugged in, and is accompanied by a dedicated development tool
-([the Maxine Inspector](Inspector.md)) for debugging and visualizing nearly every
+([the Maxine Inspector](./Inspector)) for debugging and visualizing nearly every
 aspect of the VM's runtime state.
 
 As of the 2.0 release, September 2013, Maxine is no longer an active
@@ -40,7 +40,7 @@ and actively encourage community involvement.  The Maxine sources,
 including VM, Inspector, and other supporting tools, are Open Source and
 are licensed under GPL version 2.0.
 
-## Publications
+## Citation
 
 For the original Maxine VM please cite:  
 [C. Wimmer et al, “Maxine: An approachable virtual machine for, and in, java”, In ACM TACO 2013.](http://dl.acm.org/citation.cfm?id=2400689&dl=ACM&coll=DL&CFID=748733895&CFTOKEN=73017278)
@@ -56,42 +56,47 @@ Some of the features of Maxine that make it a compelling platform for
   * Nearly all of the code base is written in Java and exploits advanced
     language features appearing in JDK 5 and beyond: for example
     annotations, static imports, and generics.
-  * The VM integrates with Oracle's standard JDK. There's no need to
-    download (and build) other implementations of the standard Java
-    classes. In addition, Oracle's JDK is the most compliant and mature
-    implementation of the standard Java classes available.
+  * The VM integrates with openJDK. There's no need to download (and
+    build) other implementations of the standard Java classes.
   * The source code supports development in Eclipse, Netbeans or
     IntelliJ all of which provide excellent support for
-    cross-referencing and browsing the code. It also means that
+    cross-referencing and browsing the code.  It also means that
     refactoring can be confidently employed to continuously improve the
     structure of the code.
-  * The Maxine Inspector produces visualizations of nearly every aspect
-    of the VM runtime state, and provides advanced, VM-specific
-    debugging.
-  * The workspace includes mx, a powerful command line tool for building
-    the VM as well as launching other programs in the code base, such as
-    the Inspector.
-  * The VM and Inspector run on modern platforms.
-  * The workspace is hosted in a Mercurial repository making downloading
-    and collaboration easier.
+  * [The Maxine Inspector](./Inspector) produces visualizations of
+    nearly every aspect of the VM runtime state, and provides advanced,
+    VM-specific debugging.
+  * The workspace includes `mx`, a powerful command line tool for
+    building the VM as well as launching other programs in the code
+    base, such as the [Inspector](./Inspector).
+  * The source code is hosted on GitHub making downloading and
+    collaboration easier.
 
 ## Getting Started
 
-  * Download and build Maxine from source on any of the supported platforms.
-  * Read the technical report "Maxine: An Approachable Virtual Machine
-    For, and In, Java"
-  * Send any questions or bug reports to this mailing list.
-  * Read about the current status of the VM.
-  * Learn more about the Maxine Inspector, the companion tool for
-    visualizing internal state and debugging the VM: video introduction,
-    video demos, and written documentation.
-  * Learn more about Virtual Machine Level Analysis, an experimental
-    extension for analysis the behavior of application (and eventually
-    the VM).
-  * View publications and presentations about Maxine.
-  * Read the Glossary and FAQ.
-  * Review some short notes on VM technical topics
-  * Visit our Collaborations page and tell us about your work.
+  * [Download and build Maxine](./Build-and-Usage-Instructions) from
+    source on any of the
+    supported [platforms](./Build-and-Usage-Instructions#platform).
+  * Read the technical report
+    ["Maxine: An Approachable Virtual Machine For, and In, Java"](https://community.oracle.com/docs/DOC-917520)
+  * Send any questions
+    to
+    [this mailing list](https://groups.google.com/forum/#!forum/maxinevm) (maxinevm@googlegroups.com).
+  * [Report bugs](#reporting-bugs).
+  * Read about the current [status of the VM](./Status).
+  * Learn more about [the Maxine Inspector](./Inspector), the companion
+    tool for visualizing internal state and debugging the VM: video
+    introduction, video demos, and written documentation.
+  * Learn more about
+    [Virtual Machine Level Analysis](./Virtual-Machine-Level-Analysis),
+    an experimental extension for analysis the behavior of application
+    (and eventually the VM).
+  * View [publications and presentations](./Publications) about Maxine.
+  * Read the [Glossary](./Glossary) and [FAQ](./FAQ).
+  * Review some short notes on VM [technical topics](./VM-Internals)
+  * Contact us on the
+    [the mailing list](https://groups.google.com/forum/#!forum/maxinevm) (or
+    in private) and tell us about your work.
 
 ## Contributing to Maxine
 
