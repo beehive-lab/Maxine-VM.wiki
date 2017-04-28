@@ -334,3 +334,68 @@ If you omit the `--location` argument, it will put up a dialog box.
 Unfortunately this will only work if the associated Maxine VM was run
 with the `-XX:+MakeInspectable` option, otherwise some key data
 structures needed by the Inspector will not have been created.
+
+## Profiling
+
+Various profiling tools are available for the Java platform, with
+varying degrees of overhead.
+Some tools require VM support and the Maxine VM includes two such
+tools.
+The first is a simple sampling based profiler with minimal overhead that
+is provided in the standard VM image and enabled by the `-Xprof` command
+line option.
+The second tool is
+the [Virtual Machine Level Analysis](./Virtual-Machine-Level-Analysis)
+(VMA) system that works by instrumenting compiled code.
+Using VMA requires a custom VM image to be built.
+
+### Sampling Profiler
+
+Maxine includes a simple sampling-based profiler. 
+It is enabled with the `-Xprof` command line option.
+The full syntax for the option is
+`-Xprof:frequency=f,depth=d,dump=s,flat=t,sort=t,systhreads=t`, where
+everything after the `-Xprof` is optional.
+The control arguments have the following interpretation:
+
+  * **frequency=f**: Sets the frequency of the samples to `f`
+    milliseconds.
+    The default is 10.
+  * **depth=d**: Records the stacks of threads at sample points to a
+    depth of `d`.
+    The default is 16.
+  * **dump=s**: Dumps the accumulated stack traces every s seconds.
+    The default is zero which results in the traces being output only at
+    VM termination.
+  * **sort=t**: Sorts the stack traces by thread and sample counts if t
+    is true.
+    The default value is true unless dump is non-zero, as the sorting
+    incurs both CPU and allocation overhead.
+    In unsorted mode the stack traces are output in an arbitrary order,
+    each followed by the list of threads and sample counts for that
+    trace.
+    In sorted mode, the traces for each thread are output separately,
+    with the traces ordered from highest to lowest sample count.
+  * **flat=t**: If t is true, the output is sorted and, for each sample,
+    only the method at the top of the stack is listed.
+    Therefore, this option also implies `depth=1`.
+    The default value is `true`.
+  * **systhreads=t**: Include system (VM) threads in the analysis if `t`
+    is `true`.
+    The default is false.
+
+If the `=t` in the truth-valued options is omitted, it is the same as `t=true`.
+
+The profiler is implemented as a separate thread that wakes up
+periodically, based on the given frequency (slightly randomized), stops
+all threads and records their stack traces.
+Since threads only stop at safepoints there is some inevitable
+inaccuracy in the reported trace.
+In particular, a hot method that contains no loops will not appear in
+the output.
+However, the stack trace will likely show the closest caller that
+contains a loop (or a system call that will cause the thread to reach a
+safepoint).
+
+The data is output using the Maxine log mechanism, so can be captured in
+a file by setting the MAXINE_LOG_FILE environment variable.

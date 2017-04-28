@@ -11,7 +11,7 @@ A next generation, highly productive platform for virtual machine research.
     [Bugs](https://github.com/beehive-lab/Maxine-VM/issues),
     [Mailing List](https://groups.google.com/forum/#!forum/maxinevm),
     [Testing](./Build-and-Usage-Instructions#testing-maxine),
-    [Profiling](),
+    [Profiling](./Build-and-Usage-Instructions#profiling),
     [Virtual Machine Level Analysis](./Virtual-Machine-Level-Analysis)
   * IDEs: [Eclipse](), [Netbeans](), [IntelliJ]()
   * Maxine Tools: [Inspector](./Inspector), [mx script]()
