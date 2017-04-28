@@ -59,6 +59,8 @@ modifying, and refactoring source code, while other tasks such as
 running the VM with different command line options are better suited to
 the shell.
 
+### The mx script
+
 To simplify working in the shell, the Maxine code base includes a Python
 script that provides a command line interface to the Maxine system.
 This script is modeled after the `hg` executable that comes with

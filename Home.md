@@ -15,8 +15,9 @@ A next generation, highly productive platform for virtual machine research.
     [Virtual Machine Level Analysis](./Virtual-Machine-Level-Analysis)
   * IDEs: [Eclipse](./IDEs#eclipse), [Netbeans](./IDEs#netbeans),
     [IntelliJ](./IDEs#intellij)
-  * Maxine Tools: [Inspector](./Inspector), [mx script]()
-  * Tech Topics: [Glossary](), [Actors](), [Assembler](), [Boot Image](),
+  * Maxine Tools: [Inspector](./Inspector),
+    [mx script](./Build-and-Usage-Instructions#the-mx-script)
+  * Tech Topics: [Glossary](./Glossary), [Actors](), [Assembler](), [Boot Image](),
     [C1X](), [Code Eviction](), [Code Dependencies](), [CompilationBroker](),
     [MaxineGraal](), [Inspector-VM Interaction](), [JDK](), [Logging and Tracing](),
     [Memory Management](), [Objects](), [ReferenceMapInterpreter](), [Schemes](),
