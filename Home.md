@@ -1,4 +1,6 @@
-# Welcome To The Open Source Maxine VM Project: A Next Generation, Highly Productive Platform for Virtual Machine Research
+# Welcome to the Maxine VM project
+
+A next generation, highly productive platform for virtual machine research.
 
 ## Quick Link Summary
 
@@ -101,8 +103,9 @@ Some of the features of Maxine that make it a compelling platform for
   * Read the [Glossary](./Glossary) and [FAQ](./FAQ).
   * Review some short notes on VM [technical topics](./VM-Internals)
   * Contact us on the
-    [the mailing list](https://groups.google.com/forum/#!forum/maxinevm) (or
-    in private) and tell us about your work.
+    [the mailing list](https://groups.google.com/forum/#!forum/maxinevm)
+    (or [in private](mailto:christos.kotselidis@manchester.ac.uk)) and
+    tell us about your work.
 
 ## Contributing to Maxine
 
