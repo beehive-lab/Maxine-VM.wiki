@@ -13,7 +13,8 @@ A next generation, highly productive platform for virtual machine research.
     [Testing](./Build-and-Usage-Instructions#testing-maxine),
     [Profiling](./Build-and-Usage-Instructions#profiling),
     [Virtual Machine Level Analysis](./Virtual-Machine-Level-Analysis)
-  * IDEs: [Eclipse](), [Netbeans](), [IntelliJ]()
+  * IDEs: [Eclipse](./IDEs#eclipse), [Netbeans](./IDEs#netbeans),
+    [IntelliJ](./IDEs#intellij)
   * Maxine Tools: [Inspector](./Inspector), [mx script]()
   * Tech Topics: [Glossary](), [Actors](), [Assembler](), [Boot Image](),
     [C1X](), [Code Eviction](), [Code Dependencies](), [CompilationBroker](),
