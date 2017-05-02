@@ -24,20 +24,20 @@ A next generation, highly productive platform for virtual machine research.
     [Code Eviction](./Code-Eviction),
     [Code Dependencies](./Code-Dependencies),
     [CompilationBroker](./Schemes.md#compiler-strategy-(compilationbroker)),
-    [MaxineGraal](),
-    [Inspector-VM Interaction](),
+    [Inspector-VM Interaction](TODO),
     [JDK](./Glossary#jdk-interoperation),
     [Logging and Tracing](./Glossary#logging-and-tracing),
-    [Memory Management](),
+    [Memory Management](TODO),
     [Objects](./Objects),
-    [ReferenceMapInterpreter](),
+    [ReferenceMapInterpreter](./Glossary#referencemapinterpreter),
     [Schemes](./Schemes),
-    [Snippets](),
-    [Stack Walking](),
+    [Snippets](TODO),
+    [Stack Walking](./Stack-Walking),
     [T1X](./Glossary#t1x-compiler),
     [Target Methods](./Glossary#target-method),
     [Threads](./Threads),
-    [VM Tooling Interface](), [VM Operation](./VM-Operations)
+    [VM Tooling Interface](./VM-Tooling-Interface),
+    [VM Operation](./VM-Operations)
 
 ## Project Overview
 
