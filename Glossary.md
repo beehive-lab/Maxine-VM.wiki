@@ -634,31 +634,115 @@ a stop position.
 Read more
 
 ## T1X compiler
-TODO
 
-A template-based baseline compiler.
-T1X serves as Maxine's first line of execution, since the VM has no
-interpreter.
-The compiler's goal is to produce code as fast as possible.
-Read more
+T1X is a template-based baseline compiler and is Maxine's first line of
+execution (Maxine has no interpreter).
+As such, it's primary goal is to produce code as fast as possible. Code
+quality is of secondary concern.
+It also closely matches the JVM specification's execution models.
+That is, the JVM operand stack and local variable variable array is
+modeled directly.
+This makes it suitable for implementing bytecode level debugging as well
+being the execution mode the de-optimization process uses as its end
+target.
+
+The templates for each bytecode instruction are written in Java (see
+`T1XTemplateSource`) and compiled to machine code by C1X (which is to be
+replaced by Graal).
+These machine code snippets are stored in a table and used to translate
+bytecodes at T1X compile time.
+The translation is done in a single pass (see `T1XCompilation`) and GC
+maps are lazily generated via an abstract interpreter at GC time.
+The latter strategy pays off as a GC map is only generated for a T1X
+compiled method if it is currently active during GC root
+scanning.
+Another strategy to improve compile time is to minimize allocation
+during compilation.
+This is achieved by (re)using thread local data structures for each
+compilation.
+
+Having the templates written in Java makes modifying or extending the
+compiler fairly easy.
+More importantly, it also means the compiler is very portable and it
+mostly relies on the optimizing compiler.
+It performs very little direct machine code generation.
+
+The source code for T1X is entirely contained in the top level T1X
+directory of the Maxine source code base.
 
 ## Target method
-TODO
 
-The VM entity that contains some machine code produced by one of
-Maxine's compilers.
+A target method in the Maxine VM is the entity that contains some
+machine code produced by one of the compilers in Maxine.
 It also contains all the other data required by the VM for some machine
 code.
-The corresponding concept in HotSpot is an nmethod.
-Read more
+In particular, target methods (implemented by heap objects in the class
+hierarchy rooted at `TargetMethod.java`) encapsulate the following
+information, including some that resides not in the heap but in the
+region of code cache memory allocated for the compilation.
+
+  * Machine code, represented as a reference to a `byte[]` that is
+    stored in the method's code cache allocation.
+  * Reference literals (optional, but common): represented as a
+    reference to an `Object[]` that is stored in the method's code cache
+    allocation.
+  * Scalar literals (optional, much less common): represented as a
+    reference to a `byte[]` that is stored in the method's code cache
+    allocation.
+  * Exception handler information. This is a data structure that can be
+    used to answer the question "for an exception of type t thrown at
+    position n in the target method, what is the position, if any, of an
+    exception handler in the target method that will handle the thrown
+    exception?".
+  * The stop positions.
+    A stop is a machine code position for which extra information is
+    known about the execution state at that position.
+    There types of stop positions in Maxine and the information recorded
+    for them are shown below:
+       * **Call**.
+         This is the position of a call (direct or indirect)
+         instruction. For a call, the following is recorded:
+          * Frame reference map.
+            This is a bit map with one bit per slot in the frame of the
+            method.
+            A set bit in this bit map indicates that the corresponding
+            frame slot holds an object reference at the call.
+          * Java frame descriptor.
+            This is a map from locations in the bytecode-level frame
+            state to locations in the machine state.
+            The bytecode level frame state is composed of the local
+            variables and operand stack slots addressed by the JVM
+            bytecodes from which the machine code was produced.
+            The machine state is composed of frame slots, registers and
+            immediate instruction operands.
+            The mapping enables the JVM state to be completely
+            reconstructed at the stop position.
+            This is useful for implementing source level debugging and
+            deoptimization.
+      * **Safepoint**.
+        This is the position of a safepoint instruction.
+        For a safepoint, all the information described for a call is
+        recorded as well as:
+          * Register reference map.
+            This is a bit map with one bit per register that can be used
+            to store an object reference.
+            This includes the complete set of general purpose registers
+            for the platform but exclude all the floating point and
+            state registers.
+            Like a frame reference map, a set bit in the register
+            reference map indicates that the corresponding register is
+            holding an object reference at the safepoint.
+
+~~Currently register reference maps are not recorded for calls as all
+registers are caller saved by the compilers in Maxine.
+This will mostly likely change in the near future as C1X will implement
+callee-save registers when compiling certain methods.~~ (Out of date?)
+
 See abstract `com.sun.max.vm.compiler.target.TargetMethod`
 
 ## Threads
-TODO
 
-A VM representation of a native thread on which execution can take
-place.
-Read more.
+See [Threads](./Threads)
 
 ## Thread local
 
