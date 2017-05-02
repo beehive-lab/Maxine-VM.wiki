@@ -811,10 +811,5 @@ dispatch table.
 See [Objects](./Objects#tuple).
 
 ## VM Operation
-TODO
 
-An operation that can be performed on one or more target threads in the
-VM, carried out by a specially dedicated threads.
-A VM operation is normally performed after the target threads are at a
-safepoint.
-Read more
+See [VM Operations](./VM-Operations)

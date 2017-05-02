@@ -37,7 +37,7 @@ A next generation, highly productive platform for virtual machine research.
     [T1X](./Glossary#t1x-compiler),
     [Target Methods](./Glossary#target-method),
     [Threads](./Threads),
-    [VM Tooling Interface](), [VM Operation]()
+    [VM Tooling Interface](), [VM Operation](./VM-Operations)
 
 ## Project Overview
 
