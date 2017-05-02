@@ -22,7 +22,7 @@ A next generation, highly productive platform for virtual machine research.
     [Actors](./Glossary#Actors),
     [Boot Image](./Boot-Image),
     [Code Eviction](./Code-Eviction),
-    [Code Dependencies](),
+    [Code Dependencies](./Code-Dependencies),
     [CompilationBroker](./Schemes.md#compiler-strategy-(compilationbroker)),
     [MaxineGraal](),
     [Inspector-VM Interaction](),

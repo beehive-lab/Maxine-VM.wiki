@@ -564,16 +564,49 @@ configuration.
 A class used for configuration purposes by the Maxine Package mechanism.
 
 ## ReferenceMap
-TODO
 
-A data structure that indicates stack locations that hold references to the heap.
-Read more.
+See [Threads](./Threads#stack-reference-map)
 
 ## ReferenceMapInterpreter
-TODO
 
-Iterative data flow analysis via abstract interpretation
-Read more
+The ReferenceMapInterpreter performs an iterative data flow analysis via
+abstract interpretation.
+The following option maybe useful to watch it in action:
+
+    -XX:TraceRefMapInterpretationOf=<value>
+
+The help message for this option is: "Trace ref map interpretation of
+methods whose name or declaring class contains <value>."
+
+A short summary of its operation follows, contributed by Arian Treffer.
+
+  * To collect GC roots, the GC needs to know which variable and stack
+    slots in a stack frame contain references.
+  * For the beginning of each code block, a bitmap (called "frame") that
+    indicates used reference slots is cached.
+  * A block is a sequence of byte codes in a method that can be executed
+    without jumping (out or into).
+    A block either ends with a (implicit) fall through, a jump, or a
+    return.
+  * To create frames, the blocks are pseudo interpreted: their pop and
+    push behavior is simulated.
+    The slot configuration at the end of a block is the frame for all
+    blocks that can be reached from here (2 in case of a conditional
+    jump, 0 in case of a return, otherwise 1).
+  * When a block can be reached from multiple other blocks, its frame is
+    the intersection of the final slot configuration of its
+    predecessors.
+    If one predecessor stored a reference in a slot, and another did
+    not, the current block may not read this slot, for it doesn't know
+    its contents.
+  * The stack size at the beginning of a block is always the same.
+    There is no Java code that first pushes N items (i.e. in a loop),
+    and later pops them, even though this could be expressed with byte
+    codes.
+  * To get the slot configuration at the current execution point, the
+    current block is interpreted again up until the current byte code,
+    where the slot configuration is converted into a bitmap that
+    indicates references on the current stack frame.
 
 ## ReferenceScheme
 
@@ -584,14 +617,8 @@ See [Schemes](./Schemes#object-references-(referencescheme)).
 See [Schemes](./Schemes#vm-startup-sequence-(runscheme)).
 
 ## Safepoint
-TODO
 
-A special instruction in compiled VM code where a thread can be frozen
-with certain guarantees about the consistency of the heap and the
-thread's stack, guarantees necessary for safe garbage collection.
-Read more.
-See abstract class com.sun.max.vm.runtime.Safepoint
-See also: "Maxine Threads and Safepoints"
+See [Threads](./Threads#safepoints)
 
 ## Scheme
 
@@ -623,15 +650,15 @@ See [Objects](./Objects#hubs).
 See [Objects](./Objects#static-tuple).
 
 ## Stop positions
-TODO
 
-A list of call and Safepoint instructions within a target method.
+A list of call and [Safepoint](#safepoint) instructions within a target
+method.
 These locations correspond to all possible addresses the instruction
 pointer of a frame may have when its thread is stopped at a
 safepoint.
 The location of all references on the stack are precisely known when at
 a stop position.
-Read more
+See [Threads](./Threads)
 
 ## T1X compiler
 
