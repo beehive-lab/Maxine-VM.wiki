@@ -9,7 +9,8 @@ As a [metacircular VM](./Glossary#metacircular-vm), most of Maxine's
 internal data structures, including those used to implement the
 representation of objects
 (e.g. [actors](./Glossary#actors-and-their-jdk-counterparts),
-[layouts](TODO)), are themselves represented uniformly as objects.
+[layouts](./Schemes#object-layout(layoutscheme))), are themselves
+represented uniformly as objects.
 Some of those objects, however, (see [hubs](#hubs)) are of an extended
 type that is not expressible in the Java language, and one kind of
 object ([static tuples](#static-tuples)) cannot be expressed by any
@@ -45,7 +46,7 @@ become permanent garbage.
 
 The lowest level details of memory layout of objects (in particular with
 respect to headers, contents, and pointers) is configured by a binding
-to the VM's [layout scheme](TODO).
+to the VM's [layout scheme](./Schemes#object-layout(layoutscheme)).
 The scheme describes layout information for the three kinds
 of [object representation](#object-representation) described below:
 tuples, arrays, and hybrids.
@@ -157,7 +158,7 @@ heap: [tuples](#tuple-representation) (for Java object instances),
 [arrays](array-representation) (for Java array instances), and
 [hybrids](hybrid-representation) (for Maxine hubs).
 Memory access to the parts of these three representations is mediated
-through a [layout scheme](TODO).
+through a [layout scheme](./Schemes#object-layout(layoutscheme)).
 Types and other aspects of object contents are defined by the
 `ClassActor` instance that represents type of the object being
 represented.
