@@ -154,11 +154,22 @@ package `com.sun.max.vm.run.java`) starts up normal JDK services (a
 somewhat delicate piece of business), and then loads and runs a
 user-specified Java class.
 
-## Compiler strategy (CompilationScheme) - obsolete
+## Compiler strategy (CompilationBroker)
 
-The scheme defined by interface
-`com.sun.max.vm.compiler.CompilationScheme` was removed in October,
-2011, and replaced by the `CompilationBroker`.
-Note that the `CompilationBroker` is going to be removed as well and be
-replaced by the
-[JVM Compiler Interface (JVMCI)](http://openjdk.java.net/jeps/243).
+The class `com.sun.max.vm.compiler.CompilationBroker` implements an
+adaptive compilation system with multiple compilers with different
+compilation time / code quality tradeoffs.
+It encapsulates the necessary infrastructure for recording profiling
+data, selecting what and when to recompile, etc.
+
+The class `CompilationBroker` can be subclassed by using the
+`max.CompilationBroker.class` system property with the boot image
+generator.
+
+This is done as follows:
+
+    max -J/a-Dmax.CompilationBroker.class=com.acme.MyCompilationBroker image ...
+
+**Note:** that the `CompilationBroker` is going to be removed as well
+and be replaced by
+the [JVM Compiler Interface (JVMCI)](http://openjdk.java.net/jeps/243).
