@@ -31,7 +31,7 @@ A next generation, highly productive platform for virtual machine research.
     [Objects](./Objects),
     [ReferenceMapInterpreter](./Glossary#referencemapinterpreter),
     [Schemes](./Schemes),
-    [Snippets](TODO),
+    [Snippets](./Snippets),
     [Stack Walking](./Stack-Walking),
     [T1X](./Glossary#t1x-compiler),
     [Target Methods](./Glossary#target-method),
