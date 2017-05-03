@@ -24,7 +24,7 @@ A next generation, highly productive platform for virtual machine research.
     [Code Eviction](./Code-Eviction),
     [Code Dependencies](./Code-Dependencies),
     [CompilationBroker](./Schemes.md#compiler-strategy-(compilationbroker)),
-    [Inspector-VM Interaction](TODO),
+    [Inspector-VM Interaction](./Inspector‐VM-Interaction),
     [JDK](./Glossary#jdk-interoperation),
     [Logging and Tracing](./Glossary#logging-and-tracing),
     [Memory Management](./Memory-Management),

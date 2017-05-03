@@ -478,7 +478,7 @@ By default this is conditionally compiled out of the VM image but can be
 selectively enabled by editing `com.oracle.max.vm.native/share/log.h`
 and rebuilding with `mx build` and rebuilding the VM image.
 This is particularly useful if the the VM crashes during startup.
-For example to enable all tracing set `logALL` to 1.
+For example to enable all tracing set `log-ALL` to 1.
 
 ### Type-based Logging
 

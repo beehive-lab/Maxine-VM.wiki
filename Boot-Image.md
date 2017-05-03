@@ -256,7 +256,7 @@ class that extends `BootImagePackage`.
      sub-packages.
   3. `BootImagePackage(String, boolean)`: this redirection constructor
      includes the classes in the package passed as
-     argument. 
+     argument.
      Sub-packages are only included if the boolean argument is true.
   4. `BootImagePackage(String...)`: this constructor serves two
      purposes.
