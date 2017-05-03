@@ -62,7 +62,7 @@ parameters, configuration classes for various schemes, memory region
 information about the boot heap and boot code, and other specific
 references into the heap and compiled code.
 
-[[images/inspector-bootimage.jpg]]
+[[images/Inspector-BootImage.jpg]]
 
 ## BOOT image generation
 

@@ -203,30 +203,23 @@ platform.
 Thus a boot image is not executable by itself.
 To start it a very small native C application is required.
 
-See [Boot Image](./Boot-Image)
+See [Boot Image](./Boot-Image).
 
 ## Bytecode breakpoint
 
-A breakpoint set in the inspector, whose location is specified
-abstractly in terms of a location in a method's bytecode.
-The Inspector will endeavor to set a breakpoint in the corresponding
-machine code location (now supported at method entry only, i.e. location
-0) in every compilation of the method during the session, past or
-future.
-Such a breakpoint can even be set before a class is loaded.
-[Read more](TODO)
+See [breakpoints in Inspector](./Inspector#breakpoints).
 
 ## ClassActor
 
-See [ClassActor](#classactor)
+See [ClassActor](#classactor).
 
 ## Code eviction
 
-See [Code Eviction](./Code-Eviction)
+See [Code Eviction](./Code-Eviction).
 
 ## CompilationBroker
 
-See [Schemes](./Schemes#compiler-strategy-(compilationbroker))
+See [Schemes](./Schemes#compiler-strategy-(compilationbroker)).
 
 ## Dynamic hub
 
@@ -238,7 +231,7 @@ See [FieldActor](#fieldactor).
 
 ## Graal Compiler
 
-See [Graal](https://github.com/graalvm/graal-core)
+See [Graal](https://github.com/graalvm/graal-core).
 
 ## HOM layout
 
@@ -246,7 +239,7 @@ See [Objects](./Objects#hom-layout).
 
 ## HeapScheme
 
-See [Schemes](./Schemes#heap-allocation-and-garbage-collection-(heapscheme))
+See [Schemes](./Schemes#heap-allocation-and-garbage-collection-(heapscheme)).
 
 ## Hub
 
@@ -272,27 +265,13 @@ internal VM representation.
 [Read more](#field-injection).
 
 ## Inspector
-TODO
 
-The Maxine Inspector is the essential all-in-one companion tool for Maxine VM development. It plays many roles:
-
-    object, class, and method browser;
-    code views include disassembled machine code, disassembled bytecode, and source;
-    low-level debugger (imagine gdb or dbx) with visual displays of threads, registers, stacks, stack frames, thread local values, breakpoints, memory watchpoints, etc.;
-    intermediate representation debugger;
-    source-level Java debugger (eventually); and
-    serviceability agent (eventually).
-
-https://wikis.oracle.com/download/attachments/4161579/InspectorSample.jpg?version=1&modificationDate=1286800834000
-
-For a detailed user's view of the Inspector, please visit the Maxine Inspector web page, where you'll find video demonstrations, detailed discussion of the Inspector's functionality (with screen shots), and instructions for downloading and building.
-
-For a technical overview of the Inspector's mechanisms for communicating with the VM, please see Inspector-VM Interaction.
+See [Inspector](./Inspector)
 
 ## Interpreter
 
 The VM does not have an interpreter; it only runs compiled code.
-See [Bootstrap](#bootstrap)
+See [Bootstrap](#bootstrap).
 
 ## JDK interoperation
 
@@ -498,7 +477,7 @@ In practice the values are logged as untyped `Word` values, but
 extensive automated support is provided to handle the conversion to/from
 `Word` types.
 The optional tracing support is driven from the values in the log.
-For more details see [Type-based Logging](./type‐based-loging).
+For more details see [Type-based Logging](./Type‐based-Loging).
 
 ## Maxine packages
 
@@ -572,7 +551,7 @@ A class used for configuration purposes by the Maxine Package mechanism.
 
 ## ReferenceMap
 
-See [Threads](./Threads#stack-reference-map)
+See [Threads](./Threads#stack-reference-map).
 
 ## ReferenceMapInterpreter
 
@@ -625,18 +604,18 @@ See [Schemes](./Schemes#vm-startup-sequence-(runscheme)).
 
 ## Safepoint
 
-See [Threads](./Threads#safepoints)
+See [Threads](./Threads#safepoints).
 
 ## Scheme
 
 A Java interface that specifies a configurable subsystem of the VM.
 A complete VM configuration includes bindings to a specific
 implementation of each scheme.
-[Read more](./Schemes)
+[Read more](./Schemes).
 
 ## Snippet
 
-See [Snippets](./Snippets)
+See [Snippets](./Snippets).
 
 ## Static hub
 
@@ -655,7 +634,7 @@ pointer of a frame may have when its thread is stopped at a
 safepoint.
 The location of all references on the stack are precisely known when at
 a stop position.
-See [Threads](./Threads)
+See [Threads](./Threads).
 
 ## T1X compiler
 
@@ -766,7 +745,7 @@ See abstract `com.sun.max.vm.compiler.target.TargetMethod`
 
 ## Threads
 
-See [Threads](./Threads)
+See [Threads](./Threads).
 
 ## Thread local
 
@@ -809,4 +788,4 @@ See [Objects](./Objects#tuple).
 
 ## VM Operation
 
-See [VM Operations](./VM-Operations)
+See [VM Operations](./VM-Operations).

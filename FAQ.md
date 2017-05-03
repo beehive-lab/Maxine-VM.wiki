@@ -74,7 +74,7 @@ See [T1X](./T1X).
 
 #### How can I enable low-level logging when the Maxine VM crashes during startup?
 
-See [low-level logging]().
+See [logging and tracing](./Glossary#logging-and-tracing).
 
 #### How can I get a core dump from a running Maxine VM process?
 
@@ -82,7 +82,7 @@ See [Build-and-Usage-Instructions](./Build-and-Usage-Instructions).
 
 #### How should I do logging in the Maxine VM?
 
-See [VM Logging]().
+See [logging and tracing](./Glossary#logging-and-tracing).
 
 #### Why am I getting an error message about "hosted" being missing when trying to build an image?
 
@@ -132,35 +132,30 @@ now, but I'm confident they can be programmed without grips.
 
 #### Why are three thread local areas (TLAs) used instead of just one?
 
-Each corresponds to one of the 3 distinct safepoint states.
-See [Thread locals area]().
+See [Thread locals area](./Threads#thread-locals-area-(tla)).
 
 #### When exactly are entries in one of the three thread local areas (TLAs) changed but not in the others?
 
 Each thread local has a nature that is fixed for its lifetime and
 determines its read and write protocol with respect to the three thread
 local areas (TLAs).
-See [Thread local variables]().
+See [Thread local variables](./Threads#thread-local-variables).
 
 #### Where exactly are the thread local areas (TLAs) and the complete thread locals block (TLB) located on the stack?
 
 They are not on the stack, but rather in separately allocated memory.
-See [Thread locals block]().
+See [Thread locals block](./Threads#thread-locals-block-(tlb)).
 
 #### How large is the reference map that is part of the thread locals block (TLB)?
 
 The reference map in the thread locals block (TLB) uses one bit per word
 on the stack so it is about 3% of the stack size on a 32-bit system and
 about 1.5% on a 54-bit system.
-See [Thread-local memory]().
-
-#### How can I learn more about optimization in C1X?
-
-The best idea is to use the [C1Visualizer]().
+See [Thread-local memory](./Threads#thread-local-memory).
 
 #### How can I arrange to have some of my own classes built into the boot image?
 
-See [Extending the Boot Image]().
+See [Extending the Boot Image](./Boot-Image#extending-the-boot-image).
 
 #### How does the Inspector process communicate with the inspected Maxine VM process?
 
@@ -173,7 +168,7 @@ memory.
 However, VM code is arranged in some places to make inspection easier,
 and there are a few critical places where the VM does respond to
 information written into its memory by the Inspector.
-See [Inspector-VM Interaction]().
+See [Inspector-VM Interaction](./Inspector‐VM-Interaction).
 
 #### What happened to the "primordial thread"?
 
