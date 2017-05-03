@@ -36,7 +36,8 @@ sub-systems.
 Maxine has recently adopted a simple generational collector implemented
 by the `GenSSHeapScheme` heap scheme.
 Details on this new heap scheme and its performance with respect to the
-original semi-space GC are presented [here](TODO).
+original semi-space GC are presented
+[here](https://web.archive.org/web/20150516045756/https://wikis.oracle.com/display/MaxineVM/Generational+Heap+Scheme).
 
 ## Maxine's semi-space GC
 
