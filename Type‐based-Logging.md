@@ -127,9 +127,11 @@ straightforward manner, e.g.: `logger.log(op, arg1, arg2)`;
 
 It is recommended that all log calls be guarded as follows:
 
-    if (logger.enabled()) {
-        logger.log(op, arg1, arg2);
-    }
+``` java
+if (logger.enabled()) {
+    logger.log(op, arg1, arg2);
+}
+```
 
 The enabled method is always inlined.
 
@@ -138,17 +140,21 @@ However, it is important not to use disjunctive conditions that could
 result in a value of true for the guard when `logger.enabled()` would
 return false, E.g.,
 
-    if {a || b} {
-        logger.log(op, arg1, arg2);
-    }
+``` java
+if {a || b} {
+    logger.log(op, arg1, arg2);
+}
+```
 
 Conjunctive conditions can be useful.
 For example, say we wanted to suppress logging until a counter reaches a
 certain value:
 
-    if (logger.enabled() && count >= value) {
-        logger.log(op, arg1, arg2);
-    }
+``` java
+if (logger.enabled() && count >= value) {
+    logger.log(op, arg1, arg2);
+}
+```
 
 ### Dependent Loggers
 
@@ -209,16 +215,18 @@ The logging operations are defined as methods in the interface.
 In order to preserve the parameter names in the generated code, each
 parameter should also be annotated with `VMLogParam`, e.g.:
 
-    @HOSTED_ONLY
-    @VMLoggerInterface
-    private interface ExampleLoggerInterface {
-      void foo(
-          @VMLogParam(name = "classActor") ClassActor classActor,
-          @VMLogParam(name = "base") Pointer base);
-    
-      void bar(
-          @VMLogParam(name = "count") SomeClass someClass, int count);
-    }
+``` java
+@HOSTED_ONLY
+@VMLoggerInterface
+private interface ExampleLoggerInterface {
+  void foo(
+      @VMLogParam(name = "classActor") ClassActor classActor,
+      @VMLogParam(name = "base") Pointer base);
+
+  void bar(
+      @VMLogParam(name = "count") SomeClass someClass, int count);
+}
+```
 
 The logger class should contain the comment pair:
 
@@ -237,22 +245,24 @@ The developer then defines the concrete implementation class that
 inherits from the automatically generated class and, if required
 implements the trace methods, e.g, from the `ExampleLoggerOwner` class:
 
-    public static final class ExampleLogger extends ExampleLoggerAuto {
-         ExampleLogger() {
-            super("Example", "an example logger.");
-         }
-     
-        @Override
-        protected void traceFoo(ClassActor classActor, Pointer base) {
-            Log.print("Class "); Log.print(classActor.name.string);
-            Log.print(", base:"); Log.println(base);
-        }
-     
-        @Override
-        protected void traceBar(SomeClass someClass, int count) {
-          // SomeClass specific tracing
-        }
+``` java
+public static final class ExampleLogger extends ExampleLoggerAuto {
+     ExampleLogger() {
+        super("Example", "an example logger.");
+     }
+
+    @Override
+    protected void traceFoo(ClassActor classActor, Pointer base) {
+        Log.print("Class "); Log.print(classActor.name.string);
+        Log.print(", base:"); Log.println(base);
     }
+
+    @Override
+    protected void traceBar(SomeClass someClass, int count) {
+      // SomeClass specific tracing
+    }
+}
+```
 
 Note that if an argument name is not identified with `VMLogParam` it
 will be defined as `argN`, where `N` is the argument index.
@@ -275,7 +285,9 @@ value.
 The generator creates the appropriate conversions methods.
 It assumes that the enum declares the following field:
 
-    public static final EnumType[] VALUES = values();
+``` java
+public static final EnumType[] VALUES = values();
+```
 
 ### Tracing
 
@@ -308,8 +320,10 @@ Two additional mechanisms are available for Inspector customization.
 The first is an override to generate a custom String representation of a
 log argument:
 
-    @HOSTED_ONLY
-    public String inspectedArgValue(int op, int argNum, Word argValue);
+``` java
+@HOSTED_ONLY
+public String inspectedArgValue(int op, int argNum, Word argValue);
+```
 
 If this method is defined for a given logger then the Inspector will
 call it for the given operation and argument and, if it returns a
@@ -317,8 +331,10 @@ non-null value, use the result.
 
 The second is an override for a logger-defined argument value class:
 
-    @HOSTED_ONLY
-    public static String inspectedValue(Word argValue);
+``` java
+@HOSTED_ONLY
+public static String inspectedValue(Word argValue);
+```
 
 If this method is defined for the class and no standard customization is
 available, it will be called and, if the result is non-null it will be

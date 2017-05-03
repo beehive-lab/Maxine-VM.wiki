@@ -255,17 +255,19 @@ As the VM loads additional classes dynamically, and when inspection is
 enabled, the VM records them using the following static fields in VM
 memory:
 
-    package com.sun.max.vm.tele;
-     
-         public final class InspectableClassInfo {
-             ...
-             @INSPECTED
-             private static ClassActor[] classActors;
-     
-             @INSPECTED
-             private static int classActorCount = 0;
-             ...
-         }
+``` java
+package com.sun.max.vm.tele;
+
+public final class InspectableClassInfo {
+    ...
+    @INSPECTED
+    private static ClassActor[] classActors;
+
+    @INSPECTED
+    private static int classActorCount = 0;
+    ...
+}
+```
 
 The Inspector refreshes the `TeleClassRegistry` each time the VM process
 halts: it checks the VM's count against its cache and reads information

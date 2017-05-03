@@ -69,42 +69,44 @@ in response to JVMTI capability requests.
 The standard form of an agent that can be included in the boot image or
 loaded dynamically is as follows:
 
-    public class Agent extends NullJJVMTICallbacks {
-    
-        private static Agent agent;
-        private static String AgentArgs;
-    
-        static {
-            agent = (Agent) JJVMTIAgentAdapter.register(new Agent());
-            if (MaxineVM.isHosted()) {
-                VMOptions.addFieldOption("-XX:", "AgentArgs", "arguments for exemplar JJVMTI agent");
-            }
-        }
-    
-        /***
-         * VM extension entry point.
-         * @param args
-         */
-        public static void onLoad(String agentArgs) {
-            AgentArgs = agentArgs;
-            agent.onBoot();
-        }
-    
-        /**
-         * Boot image entry point.
-         */
-        @Override
-        public void onBoot() {
-            agent.setEventNotificationMode(JVMTI_ENABLE, JVMTI_EVENT_VM_INIT, null);
-        }
-    
-        @Override
-        public void vmInit() {
-            if (AgentArgs != null) {
-                // process arguments and enable needed JVMTI capabilities
-            }
+``` java
+public class Agent extends NullJJVMTICallbacks {
+
+    private static Agent agent;
+    private static String AgentArgs;
+
+    static {
+        agent = (Agent) JJVMTIAgentAdapter.register(new Agent());
+        if (MaxineVM.isHosted()) {
+            VMOptions.addFieldOption("-XX:", "AgentArgs", "arguments for exemplar JJVMTI agent");
         }
     }
+
+    /***
+     * VM extension entry point.
+     * @param args
+     */
+    public static void onLoad(String agentArgs) {
+        AgentArgs = agentArgs;
+        agent.onBoot();
+    }
+
+    /**
+     * Boot image entry point.
+     */
+    @Override
+    public void onBoot() {
+        agent.setEventNotificationMode(JVMTI_ENABLE, JVMTI_EVENT_VM_INIT, null);
+    }
+
+    @Override
+    public void vmInit() {
+        if (AgentArgs != null) {
+            // process arguments and enable needed JVMTI capabilities
+        }
+    }
+}
+```
 
 Note that the mechanism for communicating arguments to the agent is
 necessarily different between a boot image agent and a dynamically

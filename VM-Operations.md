@@ -49,12 +49,14 @@ I.e. it will neither be frozen nor have the operation performed.
 The following is a trivial example that simply prints the name of each
 frozen thread.
 
-    VmOperation op = new VmOperation("Example", null, Mode.Safepoint) {
-        @Override
-        public void doThread(VmThread vmThread, Pointer ip, Pointer sp, Pointer fp) {
-            System.out.println("Thread " + vmThread.getName() + " is stopped at " + Long.toHexString(ip.toLong()));
-        }
-    op.submit();
+``` java
+VmOperation op = new VmOperation("Example", null, Mode.Safepoint) {
+    @Override
+    public void doThread(VmThread vmThread, Pointer ip, Pointer sp, Pointer fp) {
+        System.out.println("Thread " + vmThread.getName() + " is stopped at " + Long.toHexString(ip.toLong()));
+    }
+op.submit();
+```
 
 The first argument to the constructor is only used when tracing the
 operation for debugging purposes, which can be enabled with the VM

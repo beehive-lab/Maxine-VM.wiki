@@ -352,17 +352,19 @@ class `com.sun.max.vm.actor.member.InjectedFieldActor`), causes the VM
 to inject the `ClassActor` reference field into class `java.lang.Class`,
 as shown in the above figure.
 
-    /**
-     * A field of type {@link ClassActor} injected into {@link Class}.
-     */
-    public static final InjectedReferenceFieldActor<ClassActor> Class_classActor = new InjectedReferenceFieldActor<ClassActor>(Class.class, ClassActor.class) {
-        @HOSTED_ONLY
-        @Override
-        public ReferenceValue readInjectedValue(Object object) {
-            final Class javaClass = (Class) object;
-            return ReferenceValue.from(ClassActor.fromJava(javaClass));
-        }
-    };
+``` java
+/**
+ * A field of type {@link ClassActor} injected into {@link Class}.
+ */
+public static final InjectedReferenceFieldActor<ClassActor> Class_classActor = new InjectedReferenceFieldActor<ClassActor>(Class.class, ClassActor.class) {
+    @HOSTED_ONLY
+    @Override
+    public ReferenceValue readInjectedValue(Object object) {
+        final Class javaClass = (Class) object;
+        return ReferenceValue.from(ClassActor.fromJava(javaClass));
+    }
+};
+```
 
 ### Method substitution
 
@@ -381,8 +383,9 @@ The following figure depicts the result of the substitution.
      package `com.sun.max.vm.jdk`).
   2. Annotate this class with `@METHOD_SUBSTITUTIONS`, which identifies
      the target of the substitutions as follows:
-
-         @METHOD_SUBSTITUTIONS(java.lang.Class.class)
+``` java
+     @METHOD_SUBSTITUTIONS(java.lang.Class.class)
+```
   3. Create a method in class `JDK_java_lang_Class` with signature
      identical to the method to be substituted, in this case
      `isAssignableFrom()`.
@@ -404,23 +407,25 @@ For example, the method `setName()` in class
 both in the VM's representation (a `VmThread`) and in the JDK's instance
 of class `java.lang.Thread` via assignment to a field alias.
 
-    @ALIAS(declaringClass = Thread.class)
-    char[] name;
-    
-    ...
-    
-    /**
-     * Sets the name of the the thread, also updating the name in the corresponding VmThread.
-     * @param name new name for thread
-     */
-    @SUBSTITUTE
-    private void setName(String name) {
-        thisThread().checkAccess();
-        if (thisVMThread() != null) {
-            thisVMThread().setName(name);  // Set name in the VM's thread object
-        }
-        this.name = name.toCharArray();    // Set name in the JDK's thread object
+``` java
+@ALIAS(declaringClass = Thread.class)
+char[] name;
+
+...
+
+/**
+ * Sets the name of the the thread, also updating the name in the corresponding VmThread.
+ * @param name new name for thread
+ */
+@SUBSTITUTE
+private void setName(String name) {
+    thisThread().checkAccess();
+    if (thisVMThread() != null) {
+        thisVMThread().setName(name);  // Set name in the VM's thread object
     }
+    this.name = name.toCharArray();    // Set name in the JDK's thread object
+}
+```
 
 ## LayoutScheme
 
@@ -462,9 +467,11 @@ noise to your logs.
 Lastly, if the logging sequence involves more than one logging
 statement, you should bound the sequence with this pattern: 
 
-    boolean lockDisabledSafepoints = Log.lock();
-    // multiple calls to Log.print...() methods
-    Log.unlock(lockDisabledSafepoints);
+``` java
+boolean lockDisabledSafepoints = Log.lock();
+// multiple calls to Log.print...() methods
+Log.unlock(lockDisabledSafepoints);
+```
 
 This will serialize logging performed by multiple threads.
 Of course, it will also serialize the execution of the VM and may well
@@ -628,18 +635,8 @@ implementation of each scheme.
 [Read more](./Schemes)
 
 ## Snippet
-TODO
 
-Snippets are designed to provide a clean separation between the runtime
-system and compiler in a JVM.
-A clean separation allows either component to be modified or extended
-independently in the pursuit of features or optimization.
-Furthermore, snippets are designed to isolate the implementation of
-runtime features from each other.
-For example, the implementation of virtual dispatch need not be aware of
-the object model or memory management implementation.
-
-Read more
+See [Snippets](./Snippets)
 
 ## Static hub
 
