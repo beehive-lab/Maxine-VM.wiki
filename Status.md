@@ -39,3 +39,35 @@ platform.
 | tradebeans | FAIL  | PASS    | PASS          |
 | tradesoap  | FAIL  | PASS    | PASS          |
 | xalan      | PASS  | PASS    | PASS          |
+
+## Features
+
+Some of the features of Maxine that make it a compelling platform for
+(J)VM research include:
+
+  * Nearly all of the code base is written in Java and exploits advanced
+    language features appearing in JDK 5 and beyond: for example
+    annotations, static imports, and generics.
+  * The VM integrates with openJDK.
+    There's no need to download (and build) other implementations of the
+    standard Java classes.
+  * The source code supports development in Eclipse, Netbeans or
+    IntelliJ all of which provide excellent support for
+    cross-referencing and browsing the code.
+    It also means that refactoring can be confidently employed to
+    continuously improve the structure of the code.
+  * [The Maxine Inspector](./Inspector) produces visualizations of
+    nearly every aspect of the VM runtime state, and provides advanced,
+    VM-specific debugging.
+  * The workspace includes `mx`, a powerful command line tool for
+    building the VM as well as launching other programs in the code
+    base, such as the [Inspector](./Inspector).
+  * The source code is hosted on GitHub making downloading and
+    collaboration easier.
+
+## Issues
+
+Any known issues are reported in
+the [issue tracker](https://github.com/beehive-lab/Maxine-VM/issues).
+
+For reporting new issues please see [Reporting Bugs](./Home#reporting-bugs).

@@ -2,43 +2,6 @@
 
 A next generation, highly productive platform for virtual machine research.
 
-## Quick Link Summary
-
-  * [Team](./People), [Publications](./Publications), [FAQ](./FAQ)
-  * [Contributing](#contributing-to-maxine)
-  * [Download, Build & Run](./Build-and-Usage-Instructions)
-  * [Status](./Status),
-    [Bugs](https://github.com/beehive-lab/Maxine-VM/issues),
-    [Mailing List](https://groups.google.com/forum/#!forum/maxinevm),
-    [Testing](./Build-and-Usage-Instructions#testing-maxine),
-    [Profiling](./Build-and-Usage-Instructions#profiling),
-    [Virtual Machine Level Analysis](./Virtual-Machine-Level-Analysis)
-  * IDEs: [Eclipse](./IDEs#eclipse), [Netbeans](./IDEs#netbeans),
-    [IntelliJ](./IDEs#intellij)
-  * Maxine Tools: [Inspector](./Inspector),
-    [mx script](./Build-and-Usage-Instructions#the-mx-script)
-  * Tech Topics:
-    [Glossary](./Glossary),
-    [Actors](./Glossary#Actors),
-    [Boot Image](./Boot-Image),
-    [Code Eviction](./Code-Eviction),
-    [Code Dependencies](./Code-Dependencies),
-    [CompilationBroker](./Schemes.md#compiler-strategy-(compilationbroker)),
-    [Inspector-VM Interaction](./Inspector‐VM-Interaction),
-    [JDK](./Glossary#jdk-interoperation),
-    [Logging and Tracing](./Glossary#logging-and-tracing),
-    [Memory Management](./Memory-Management),
-    [Objects](./Objects),
-    [ReferenceMapInterpreter](./Glossary#referencemapinterpreter),
-    [Schemes](./Schemes),
-    [Snippets](./Snippets),
-    [Stack Walking](./Stack-Walking),
-    [T1X](./Glossary#t1x-compiler),
-    [Target Methods](./Glossary#target-method),
-    [Threads](./Threads),
-    [VM Tooling Interface](./VM-Tooling-Interface),
-    [VM Operation](./VM-Operations)
-
 ## Project Overview
 
 In this era of modern, managed languages we demand ever more from our
@@ -73,31 +36,6 @@ For the original Maxine VM please cite:
 For Maxine VM >= v2.1 please cite:  
 [Christos Kotselidis, et al. Heterogeneous Managed Runtime Systems: A Computer Vision Case Study. In 13th ACM SIGPLAN/SIGOPS International Conference on Virtual Execution Environments (VEE), 2017.](http://dl.acm.org/citation.cfm?id=3050764)
 
-## Features
-
-Some of the features of Maxine that make it a compelling platform for
-(J)VM research include:
-
-  * Nearly all of the code base is written in Java and exploits advanced
-    language features appearing in JDK 5 and beyond: for example
-    annotations, static imports, and generics.
-  * The VM integrates with openJDK.
-    There's no need to download (and build) other implementations of the
-    standard Java classes.
-  * The source code supports development in Eclipse, Netbeans or
-    IntelliJ all of which provide excellent support for
-    cross-referencing and browsing the code.
-    It also means that refactoring can be confidently employed to
-    continuously improve the structure of the code.
-  * [The Maxine Inspector](./Inspector) produces visualizations of
-    nearly every aspect of the VM runtime state, and provides advanced,
-    VM-specific debugging.
-  * The workspace includes `mx`, a powerful command line tool for
-    building the VM as well as launching other programs in the code
-    base, such as the [Inspector](./Inspector).
-  * The source code is hosted on GitHub making downloading and
-    collaboration easier.
-
 ## Getting Started
 
   * [Download and build Maxine](./Build-and-Usage-Instructions) from
@@ -107,7 +45,6 @@ Some of the features of Maxine that make it a compelling platform for
     ["Maxine: An Approachable Virtual Machine For, and In, Java"](https://community.oracle.com/docs/DOC-917520)
   * Send any questions to
     [this mailing list](https://groups.google.com/forum/#!forum/maxinevm) (maxinevm@googlegroups.com).
-  * [Report bugs](#reporting-bugs).
   * Read about the current [status of the VM](./Status).
   * Learn more about [the Maxine Inspector](./Inspector), the companion
     tool for visualizing internal state and debugging the VM: video
@@ -118,11 +55,17 @@ Some of the features of Maxine that make it a compelling platform for
     (and eventually the VM).
   * View [publications and presentations](./Publications) about Maxine.
   * Read the [Glossary](./Glossary) and [FAQ](./FAQ).
-  * Review some short notes on VM [technical topics](./VM-Internals)
   * Contact us on the
     [the mailing list](https://groups.google.com/forum/#!forum/maxinevm)
     (or [in private](mailto:christos.kotselidis@manchester.ac.uk)) and
     tell us about your work.
+
+## Milestones
+
+1. Upgrade to latest Graal, Implement JVMCI ([Foivos Zakkak](https://github.com/zakkak))
+2. Run Truffle on top of Maxine VM/Graal ([Christos Kotselidis](https://github.com/kotselidis))
+3. Port MMTk to Maxine VM ([Foivos Zakkak](https://github.com/zakkak), [Christos Kotselidis](https://github.com/kotselidis))
+4. ARM AArch64 Port ([Tim Hartley]())
 
 ## Contributing to Maxine
 
@@ -185,3 +128,40 @@ This wiki is heavily based on the original wiki pages (by Oracle) that
 can be found
 [here](https://web.archive.org/web/20150516045940/https://wikis.oracle.com/display/MaxineVM/Home) and
 [here](https://community.oracle.com/community/java/java_hotspot_virtual_machine/maxine-vm).
+
+## Quick Link Summary
+
+  * [Team](./People), [Publications](./Publications), [FAQ](./FAQ)
+  * [Contributing](#contributing-to-maxine)
+  * [Download, Build & Run](./Build-and-Usage-Instructions)
+  * [Status](./Status),
+    [Bugs](https://github.com/beehive-lab/Maxine-VM/issues),
+    [Mailing List](https://groups.google.com/forum/#!forum/maxinevm),
+    [Testing](./Build-and-Usage-Instructions#testing-maxine),
+    [Profiling](./Build-and-Usage-Instructions#profiling),
+    [Virtual Machine Level Analysis](./Virtual-Machine-Level-Analysis)
+  * IDEs: [Eclipse](./IDEs#eclipse), [Netbeans](./IDEs#netbeans),
+    [IntelliJ](./IDEs#intellij)
+  * Maxine Tools: [Inspector](./Inspector),
+    [mx script](./Build-and-Usage-Instructions#the-mx-script)
+  * Tech Topics:
+    [Glossary](./Glossary),
+    [Actors](./Glossary#Actors),
+    [Boot Image](./Boot-Image),
+    [Code Eviction](./Code-Eviction),
+    [Code Dependencies](./Code-Dependencies),
+    [CompilationBroker](./Schemes.md#compiler-strategy-(compilationbroker)),
+    [Inspector-VM Interaction](./Inspector‐VM-Interaction),
+    [JDK](./Glossary#jdk-interoperation),
+    [Logging and Tracing](./Glossary#logging-and-tracing),
+    [Memory Management](./Memory-Management),
+    [Objects](./Objects),
+    [ReferenceMapInterpreter](./Glossary#referencemapinterpreter),
+    [Schemes](./Schemes),
+    [Snippets](./Snippets),
+    [Stack Walking](./Stack-Walking),
+    [T1X](./Glossary#t1x-compiler),
+    [Target Methods](./Glossary#target-method),
+    [Threads](./Threads),
+    [VM Tooling Interface](./VM-Tooling-Interface),
+    [VM Operation](./VM-Operations)
