@@ -575,7 +575,7 @@ flexible enough for the task at hand.
 In these situations the Memory Bytes Inspector, shown in the example to
 the right, offers a much more flexible alternative.
 
-[[images/Inspector-MemoryButes.jpg]]
+[[images/Inspector-MemoryBytes.jpg]]
 
 This Inspector can be configured to display memory at any location
 (address, length), and can display memory in any grouping of bytes.
