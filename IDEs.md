@@ -5,16 +5,21 @@
 ### Launch Configuration
 
 Once you have installed Eclipse, we recommend modifying its launch
-configuration by editing the eclipse.ini file in the Eclipse
+configuration by editing the `eclipse.ini` file in the Eclipse
 installation directory.
 In particular, you will want to give it more memory with the following
 options:
 
-    -XX:MaxPermSize=512m -Xmx1g -Xms512m
+    -XX:MaxPermSize=512m
+    -Xmx1g
+    -Xms512m
 
-On Mac OS X the eclipse.ini file is hidden inside the application bundle
-Eclipse.app, which shows up as a single executable in the Finder.
-Open the bundle, either with the Finder "Show Package Contents"
+On GNU/Linux the `eclipse.ini` file is located under
+`/usr/lib/eclipse/`.
+
+On Mac OS X the `eclipse.ini` file is hidden inside the application
+bundle Eclipse.app, which shows up as a single executable in the Finder.
+Open the bundle, either with the Finder *Show Package Contents*
 contextual menu item, or with an editor such as Emacs.
 The file can be found at: `Eclipse.app/Contents/MacOS/eclipse.ini`.
 
