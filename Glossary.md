@@ -296,10 +296,14 @@ This causes an annotated field or method to act as an alias for a field
 or method in another class, giving straightforward, statically
 type-checked access.
 
-For example, the name field in class
+For example, the `name` field in class
 `com.sun.max.vm.jdk.JDK_java_lang_Thread` provides read/write access to
 the private field `name` in class `java.lang.Thread`.
-`@ALIAS(declaringClass = java.lang.Thread.class) char[] name`;
+
+``` java
+@ALIAS(declaringClass = java.lang.Thread.class)
+char[] name;
+```
 
 For more discussion and an example of method aliasing, see the Javadoc
 comments for the annotation `com.sun.max.annotate.@ALIAS`.
