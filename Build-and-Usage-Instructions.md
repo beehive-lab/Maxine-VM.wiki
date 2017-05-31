@@ -4,11 +4,23 @@
 
 Maxine is being developed and tested on the following configurations:
 
-| Architecture | OS           | Java          |
-| ------------ | ------------ | ------------- |
-| X86          | Ubuntu 14.04 | OpenJDK 7 u25 |
-| ARMv7        | Ubuntu 14.04 | OpenJDK 7 u25 |
+| Architecture | OS           | Java           | MaxineVM Version         |
+| ------------ | ------------ | -------------- | ------------------------ |
+| X86          | Ubuntu 16.04 | OpenJDK 7 u131 | 2.1.1                    |
+| ARMv7        | Ubuntu 14.04 | OpenJDK 7 u25  | 2.1.0 (2.1.1 not tested) |
 
+To get OpenJDK 7 u131 in Ubuntu 16.04 you can use the *experimental*
+debian packages:
+
+``` shell
+cd /tmp
+wget http://ftp.uk.debian.org/debian/pool/main/o/openjdk-7/openjdk-7-jdk_7u131-2.6.9-3_amd64.deb
+wget http://ftp.uk.debian.org/debian/pool/main/o/openjdk-7/openjdk-7-jre_7u131-2.6.9-3_amd64.deb
+wget http://ftp.uk.debian.org/debian/pool/main/o/openjdk-7/openjdk-7-jre-headless_7u131-2.6.9-3_amd64.deb
+wget http://ftp.uk.debian.org/debian/pool/main/libj/libjpeg-turbo/libjpeg62-turbo_1.5.1-2_amd64.deb
+sudo dpkg -i openjdk-7-jdk openjdk-7-jre openjdk-7-jre-headless libjpeg62-turbo
+sudo apt-get install -f
+```
 
 ## Structure of the Source Code
 
