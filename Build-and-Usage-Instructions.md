@@ -22,6 +22,16 @@ sudo dpkg -i openjdk-7-jdk openjdk-7-jre openjdk-7-jre-headless libjpeg62-turbo
 sudo apt-get install -f
 ```
 
+### MaxineVM - JDK version compatibility table
+
+The table below shows the JDK version required to build each version of MaxineVM.
+
+| MaxineVM Version | Java Version     |
+| ---------------- | ---------------- |
+| 2.1.1            | Open JDK 7 u131  |
+| 2.0 - 2.1.0      | Oracle JDK 7 u25 |
+| < 2.0            | Oracle JDK 7 u6  |
+
 ## Structure of the Source Code
 
 Maxine depends on the Graal compiler which, although originally started
