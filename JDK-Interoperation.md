@@ -6,13 +6,13 @@ classes.
 This machinery is implemented by compiler extensions, configured by
 [annotations](./Glossary#annotations).
 
-## Aliases
-
-Aliases give the VM access to otherwise inaccessible fields and
-methods. JDK classes in the JDK can be modified during VM bootstrapping,
+JDK classes in the JDK can be modified during VM bootstrapping,
 both by adding fields ([field injection](#field-injection)) and by
 replacing methods ([method substitution](#method-substitution)).
 
+## Aliases
+
+Aliases give the VM access to otherwise inaccessible fields and methods.
 Java's access rules for class members can be bypassed using reflection,
 but at the cost of boxing/unboxing and the absence of static type
 checking.
@@ -28,6 +28,27 @@ the private field `name` in class `java.lang.Thread`.
 ``` java
 @ALIAS(declaringClass = java.lang.Thread.class)
 char[] name;
+```
+
+In case the `declaringClass` is private `declaringClassName` can be used instead.
+
+``` java
+@ALIAS(declaringClassName = "java.lang.reflect.Proxy$ProxyClassFactory")
+public final static String proxyClassNamePrefix = "$Proxy";
+```
+
+Additionally in case the type of the object itself is private, the `descriptor` parameter can be used.
+
+``` java
+@ALIAS(declaringClass = Proxy.class, descriptor="Ljava/lang/reflect/WeakCache;")
+private static Object proxyClassCache = null;
+```
+
+Inner classes are also supported through the `innerClass` parameter.
+
+``` java
+@ALIAS(declaringClass = ClassLoader.class, innerClass = "NativeLibrary")
+private long handle;
 ```
 
 For more discussion and an example of method aliasing, see the Javadoc
