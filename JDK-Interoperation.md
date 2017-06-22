@@ -60,41 +60,6 @@ inaccessible members of that different class.
 See [Method substitution](#method-substitution) for an example of how
 this is done.
 
-## Field injection
-
-During startup the VM synthesizes and injects additional fields into
-core JDK classes.
-Injected fields typically link instances of JDK objects to their
-internal VM representation.
-For example, the VM injects into class `java.lang.Class` a reference to
-each class's internal VM representation: an instance of class
-`com.sun.max.vm.actor.holder.ClassActor`.
-The following figure depicts the result of the injection.
-
-[[images/InjectedFields.jpg]]
-
-A field injection is defined by creating an instance of class
-`com.sun.max.vm.actor.member.InjectedFieldActor`.
-
-For example, the following code (which creates a static variable in
-class `com.sun.max.vm.actor.member.InjectedFieldActor`), causes the VM
-to inject the `ClassActor` reference field into class `java.lang.Class`,
-as shown in the above figure.
-
-``` java
-/**
- * A field of type {@link ClassActor} injected into {@link Class}.
- */
-public static final InjectedReferenceFieldActor<ClassActor> Class_classActor = new InjectedReferenceFieldActor<ClassActor>(Class.class, ClassActor.class) {
-    @HOSTED_ONLY
-    @Override
-    public ReferenceValue readInjectedValue(Object object) {
-        final Class javaClass = (Class) object;
-        return ReferenceValue.from(ClassActor.fromJava(javaClass));
-    }
-};
-```
-
 ## Method substitution
 
 During startup the Maxine VM replaces specified methods in specified JDK
@@ -156,3 +121,37 @@ private void setName(String name) {
 }
 ```
 
+## Field injection
+
+During startup the VM synthesizes and injects additional fields into
+core JDK classes.
+Injected fields typically link instances of JDK objects to their
+internal VM representation.
+For example, the VM injects into class `java.lang.Class` a reference to
+each class's internal VM representation: an instance of class
+`com.sun.max.vm.actor.holder.ClassActor`.
+The following figure depicts the result of the injection.
+
+[[images/InjectedFields.jpg]]
+
+A field injection is defined by creating an instance of class
+`com.sun.max.vm.actor.member.InjectedFieldActor`.
+
+For example, the following code (which creates a static variable in
+class `com.sun.max.vm.actor.member.InjectedFieldActor`), causes the VM
+to inject the `ClassActor` reference field into class `java.lang.Class`,
+as shown in the above figure.
+
+``` java
+/**
+ * A field of type {@link ClassActor} injected into {@link Class}.
+ */
+public static final InjectedReferenceFieldActor<ClassActor> Class_classActor = new InjectedReferenceFieldActor<ClassActor>(Class.class, ClassActor.class) {
+    @HOSTED_ONLY
+    @Override
+    public ReferenceValue readInjectedValue(Object object) {
+        final Class javaClass = (Class) object;
+        return ReferenceValue.from(ClassActor.fromJava(javaClass));
+    }
+};
+```
