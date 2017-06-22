@@ -152,7 +152,7 @@ can be found
     [Code Dependencies](./Code-Dependencies),
     [CompilationBroker](./Schemes.md#compiler-strategy-(compilationbroker)),
     [Inspector-VM Interaction](./Inspector‐VM-Interaction),
-    [JDK](./Glossary#jdk-interoperation),
+    [JDK Interoperation](./JDK-Interoperation),
     [Logging and Tracing](./Glossary#logging-and-tracing),
     [Memory Management](./Memory-Management),
     [Objects](./Objects),
