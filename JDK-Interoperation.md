@@ -121,6 +121,33 @@ private void setName(String name) {
 }
 ```
 
+Note that when substituting a constructor, the new constructor no longer
+invokes the original initializers (if any) of the corresponding class,
+so one needs to do this explicitly.
+
+``` java
+@SUBSTITUTE(constructor = true, signatureDescriptor = "(Ljava/lang/invoke/LambdaForm;ILjava/lang/String;Ljava/lang/String;Ljava/lang/invoke/MethodType;)V")
+private void InvokerBytecodeGenerator(Object lambdaForm, int localsMapSize,
+                                      String className, String invokerName, MethodType invokerType) {
+    if (invokerName.contains(".")) {
+        int p = invokerName.indexOf(".");
+        className = invokerName.substring(0, p);
+        invokerName = invokerName.substring(p + 1);
+    }
+    className = maxMakeDumpableClassName(className);
+    this.className = superName + "$" + className;
+    this.sourceFile = "LambdaForm$" + className;
+    this.lambdaForm = lambdaForm;
+    this.invokerName = invokerName;
+    this.invokerType = invokerType;
+    this.localsMap = new int[localsMapSize];
+
+    // When substituting a constructor the initializers of the original class are no longer invoked, thus we need
+    // to initialize cpPatches explicitly here
+    cpPatches = new HashMap<>();
+}
+```
+
 ## Field injection
 
 During startup the VM synthesizes and injects additional fields into
