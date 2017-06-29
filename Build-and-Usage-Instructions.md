@@ -18,7 +18,7 @@ wget http://ftp.uk.debian.org/debian/pool/main/o/openjdk-7/openjdk-7-jdk_7u131-2
 wget http://ftp.uk.debian.org/debian/pool/main/o/openjdk-7/openjdk-7-jre_7u131-2.6.9-3_amd64.deb
 wget http://ftp.uk.debian.org/debian/pool/main/o/openjdk-7/openjdk-7-jre-headless_7u131-2.6.9-3_amd64.deb
 wget http://ftp.uk.debian.org/debian/pool/main/libj/libjpeg-turbo/libjpeg62-turbo_1.5.1-2_amd64.deb
-sudo dpkg -i openjdk-7-jdk openjdk-7-jre openjdk-7-jre-headless libjpeg62-turbo
+sudo dpkg -i openjdk-7-jdk_7u131-2.6.9-3_amd64.deb openjdk-7-jre_7u131-2.6.9-3_amd64.deb openjdk-7-jre-headless_7u131-2.6.9-3_amd64.deb libjpeg62-turbo_1.5.1-2_amd64.deb
 sudo apt-get install -f
 ```
 
