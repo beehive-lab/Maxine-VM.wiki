@@ -81,8 +81,8 @@ VM and another trustworthy JVM (such as HotSpot).
 #### Cross-ISA tests
 
 When porting Maxine VM's compilers to a new Instruction Set Architecture [QEMU](https://www.qemu.org/) is utilized to virtually run unit tests and regress the correctness of the generated code.
-To be able to run cross-ISA tests Maxine VM relies on the gcc toolchain and qemu.
-Assuming an Ubuntu installation the following will install the required packages.
+To be able to run cross-ISA tests Maxine VM relies on the gcc linaro toolchain and qemu.
+Assuming an Ubuntu 16.04 LTS installation, the following will install the required packages.
 
 ##### ARMv7
 
@@ -90,18 +90,24 @@ Assuming an Ubuntu installation the following will install the required packages
 
 ##### Aarch64
 
-    sudo apt-get install qemu-system-arm
+Unfortunately for aarch64 the packages provided by ubuntu are not suitable.  Qemu version is 2.5 while we need 2.10 and `gcc-aarch64-linux-gnu` although available in the Ubuntu repositories it does not include `aarch64-linux-gnu-gdb`, so we need to manually download both Qemu and the linaro toolchain.
 
-Unfortunately, `gcc-aarch64-linux-gnu` although available in the Ubuntu repositories it does not include `aarch64-linux-gnu-gdb`, so we need to manually download the linaro toolchain.
+For qemu:
+
+    wget https://download.qemu.org/qemu-2.10.1.tar.bz2
+    bunzip2 qemu-2.10.1.tar.bz2
+    tar xvf qemu-2.10.1
+    cd qemu-2.10.1
+    mkdir build
+    cd build
+    ../configure --target-list=aarch64-linux-user,aarch64-softmmu
+    make -j
+    sudo make install
+
+For gcc toolchain:
 
     wget https://releases.linaro.org/components/toolchain/binaries/7.1-2017.08/aarch64-linux-gnu/gcc-linaro-7.1.1-2017.08-x86_64_aarch64-linux-gnu.tar.xz
-
-Extract it:
-
     tar xf gcc-linaro-7.1.1-2017.08-x86_64_aarch64-linux-gnu.tar.xz
-
-And, finally, add it to the `PATH` environment variable:
-
     export PATH=$PATH:$(pwd)/gcc-linaro-7.1.1-2017.08-x86_64_aarch64-linux-gnu/bin
 
 ## Debugging Maxine Java Tasks
