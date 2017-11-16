@@ -3,9 +3,13 @@
 This page lists some of the papers, presentations, articles and demos
 that have resulted from the Maxine project and its predecessors.
 
-  * Christos Kotselidis, et al. Heterogeneous Managed Runtime Systems: A
-    Computer Vision Case Study. In 13th ACM SIGPLAN/SIGOPS International
-    Conference on Virtual Execution Environments (VEE), 2017.
+  * Christos Kotselidis, Andy Nisbet, Foivos S. Zakkak, Nikos Foutris.
+    Cross-ISA debugging in meta-circular VMs.
+    In 9th ACM SIGPLAN International Workshop on Virtual Machines and Intermediate Languages (VMIL), 2017.
+
+  * Christos Kotselidis, James Clarkson, Andrey Rodchenko, Andy Nisbet, John Mawer, and Mikel Luján.
+    Heterogeneous Managed Runtime Systems: A Computer Vision Case Study.
+    In 13th ACM SIGPLAN/SIGOPS International Conference on Virtual Execution Environments (VEE), 2017.
 
   * Christian Wimmer, Michael Haupt, Michael L. Van De Vanter, Mick
     Jordan, Laurent Daynès, Douglas Simon: Maxine: An Approachable
