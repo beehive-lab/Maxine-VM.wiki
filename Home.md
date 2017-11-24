@@ -60,12 +60,12 @@ For Maxine VM >= v2.1 please cite:
     (or [in private](mailto:christos.kotselidis@manchester.ac.uk)) and
     tell us about your work.
 
-## Milestones
+## Roadmap
 
-1. Upgrade to latest Graal, Implement JVMCI ([Foivos Zakkak](https://github.com/zakkak))
-2. Run Truffle on top of Maxine VM/Graal ([Christos Kotselidis](https://github.com/kotselidis))
-3. Port MMTk to Maxine VM ([Foivos Zakkak](https://github.com/zakkak), [Christos Kotselidis](https://github.com/kotselidis))
-4. ARM AArch64 Port ([Tim Hartley]())
+  * Upgrade to latest Graal, Implement JVMCI
+  * Run Truffle on top of Maxine VM/Graal
+  * Port MMTk to Maxine VM
+  * ARM AArch64 Port
 
 ## Contributing to Maxine
 
