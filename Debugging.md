@@ -96,7 +96,7 @@ For qemu:
 
     wget https://download.qemu.org/qemu-2.10.1.tar.bz2
     bunzip2 qemu-2.10.1.tar.bz2
-    tar xvf qemu-2.10.1
+    tar xvf qemu-2.10.1.tar
     cd qemu-2.10.1
     mkdir build
     cd build
