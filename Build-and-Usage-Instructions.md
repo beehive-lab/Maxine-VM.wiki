@@ -28,12 +28,12 @@ sudo apt-get install -f
 
 The table below shows the JDK version required to build each version of MaxineVM.
 
-| MaxineVM Version | Java Version               |
-| ---------------- | -------------------------- |
-| 2.2              | Open JDK 7 u131 and 8 u151 |
-| 2.1.1            | Open JDK 7 u131            |
-| 2.0 - 2.1.0      | Oracle JDK 7 u25           |
-| < 2.0            | Oracle JDK 7 u6            |
+| MaxineVM Version | Java Version              |
+| ---------------- | ------------------------- |
+| 2.2              | Open JDK 7 u131 or 8 u151 |
+| 2.1.1            | Open JDK 7 u131           |
+| 2.0 - 2.1.0      | Oracle JDK 7 u25          |
+| < 2.0            | Oracle JDK 7 u6           |
 
 ## Structure of the Source Code
 
