@@ -110,6 +110,27 @@ For gcc toolchain:
     tar xf gcc-linaro-7.1.1-2017.08-x86_64_aarch64-linux-gnu.tar.xz
     export PATH=$PATH:$(pwd)/gcc-linaro-7.1.1-2017.08-x86_64_aarch64-linux-gnu/bin
 
+##### RISC-V
+
+QEMU:
+
+    git clone https://github.com/riscv/riscv-qemu
+    mkdir build
+    cd build
+    ../configure --target-list=riscv32-softmmu,riscv64-softmmu,riscv32-linux-user,riscv64-linux-user --prefix=/opt/riscv
+    make -j
+    sudo make install
+    export
+    PATH=$PATH:/opt/riscv/bin
+
+For the GCC toolchain please follow the instructions from https://github.com/riscv/riscv-gnu-toolchain
+
+**NOTE**: When debugging RISC-V uncomment the following line in `maxine-tester/junit-tests/gdb_input`
+
+```
+#set riscv use_compressed_breakpoint off
+```
+
 ## Debugging Maxine Java Tasks
 
 The Maxine project includes a number of Java programs that can be
