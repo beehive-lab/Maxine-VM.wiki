@@ -125,7 +125,7 @@ QEMU:
 
 For the GCC toolchain please follow the instructions from https://github.com/riscv/riscv-gnu-toolchain
 
-**NOTE**: When debugging RISC-V uncomment the following line in `maxine-tester/junit-tests/gdb_input`
+**NOTE**: When debugging RISC-V to make breakpoints work run the following in gdb
 
 ```
 #set riscv use_compressed_breakpoint off
