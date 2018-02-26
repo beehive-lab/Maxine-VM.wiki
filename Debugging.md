@@ -86,7 +86,7 @@ Assuming an Ubuntu 16.04 LTS installation, the following will install the requir
 
 ##### ARMv7
 
-    sudo apt-get install qemu-system-arm gcc-arm-none-eabi
+    sudo apt-get install qemu-system-arm gcc-arm-none-eabi gdb-arm-none-eabi
 
 ##### Aarch64
 
