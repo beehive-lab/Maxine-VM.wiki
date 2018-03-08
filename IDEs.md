@@ -142,6 +142,12 @@ to the console.
 
 ## IntelliJ
 
+### Generate eclipse project files describing module dependencies
+
+Executing the following command will create eclipse and netbeans project files describing the dependencies between the different modules of Maxine.  These project files will later be parsed by IntelliJ to understand and import the module dependencies.
+
+    mx ideinit
+
 ### Create a new IntelliJ project
 
 Open IntelliJ and:
