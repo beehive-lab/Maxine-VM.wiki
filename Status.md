@@ -18,7 +18,8 @@ platform.
 | crypto     | PASS  | PASS    | PASS          |
 | derby      | FAIL  | PASS    | FAIL          |
 | scimark    | PASS  | PASS    | PASS          |
-| sunflow    | PASS  | PASS    | FAIL          |
+| serial     | PASS  | PASS    | ----          |
+| sunflow    | FAIL  | PASS    | FAIL          |
 | xml        | FAIL  | PASS    | PASS          |
 
 ### DaCapo-9.12-bach
@@ -28,17 +29,19 @@ platform.
 | avrora     | PASS  | PASS    | PASS          |
 | batik      | FAIL  | FAIL    | FAIL          |
 | eclipse    | FAIL  | PASS    | FAIL          |
-| fop        | FAIL  | PASS    | PASS          |
-| h2         | FAIL  | PASS    | PASS          |
+| fop        | PASS  | PASS    | PASS          |
+| h2         | PASS  | PASS    | PASS          |
 | jython     | PASS  | PASS    | PASS          |
 | luindex    | PASS  | PASS    | PASS          |
 | lusearch   | PASS  | PASS    | PASS          |
-| sunflow    | PASS  | PASS    | PASS          |
 | pmd        | FAIL  | PASS    | PASS          |
+| sunflow    | PASS  | PASS    | PASS          |
 | tomcat     | FAIL  | PASS    | PASS          |
 | tradebeans | FAIL  | PASS    | PASS          |
 | tradesoap  | FAIL  | PASS    | PASS          |
 | xalan      | PASS  | PASS    | PASS          |
+
+Note: batik fails due to a library that is not available on openJDK
 
 ## Features
 

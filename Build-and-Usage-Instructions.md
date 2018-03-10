@@ -6,11 +6,10 @@ Maxine is being developed and tested on the following configurations:
 
 | Architecture | OS           | Java                       | MaxineVM Version         |
 | ------------ | ------------ | -------------------------- | ------------------------ |
-| X86          | Ubuntu 16.04 | OpenJDK 7 u131 and 8 u 151 | 2.2                      |
-| ARMv7        | Ubuntu 14.04 | OpenJDK 7 u25              | 2.1.0 (2.1.1 not tested) |
+| X86          | Ubuntu 16.04 | OpenJDK 7 u131 and 8 u 151 | 2.3.0                    |
+| ARMv7        | Ubuntu 16.04 | OpenJDK 7 u131             | 2.3.0                    |
 
-To get OpenJDK 7 u131 in Ubuntu 16.04 you can use the *experimental*
-debian packages:
+To get OpenJDK 7 u131 in Ubuntu 16.04 on x86 you can use the *experimental* debian packages:
 
 ``` shell
 cd /tmp
@@ -30,7 +29,7 @@ The table below shows the JDK version required to build each version of MaxineVM
 
 | MaxineVM Version | Java Version              |
 | ---------------- | ------------------------- |
-| 2.2              | Open JDK 7 u131 or 8 u151 |
+| >= 2.2           | Open JDK 7 u131 or 8 u151 |
 | 2.1.1            | Open JDK 7 u131           |
 | 2.0 - 2.1.0      | Oracle JDK 7 u25          |
 | < 2.0            | Oracle JDK 7 u6           |
