@@ -21,6 +21,10 @@ platform.
 | serial     | PASS  | PASS    | ----          |
 | sunflow    | FAIL  | PASS    | FAIL          |
 | xml        | FAIL  | PASS    | PASS          |
+| ---------- | ----- | ------- | ------------- |
+| pass-rate  | 90%   | 100%    | 55%           |
+
+**Note:** The pass-rate is calculated based on the individual tests of each group, e.g., compiler contains 2 tests while serial only 1.  As a result, groups have different weights.
 
 ### DaCapo-9.12-bach
 
@@ -40,8 +44,10 @@ platform.
 | tradebeans | FAIL  | PASS    | PASS          |
 | tradesoap  | FAIL  | PASS    | PASS          |
 | xalan      | PASS  | PASS    | PASS          |
+| ---------- | ----- | ------- | ------------- |
+| pass-rate  | 62%   | 100%    | 92%           |
 
-Note: batik fails due to a library that is not available on openJDK
+**Note:** batik fails due to a library that is not available on openJDK, it is thus omitted from the pass-rate.
 
 ## Features
 
