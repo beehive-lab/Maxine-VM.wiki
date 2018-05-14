@@ -9,17 +9,20 @@ Maxine is being developed and tested on the following configurations:
 | X86          | Ubuntu 16.04 | OpenJDK 7 u131 and 8 u 151 | 2.3.0                    |
 | ARMv7        | Ubuntu 16.04 | OpenJDK 7 u131             | 2.3.0                    |
 
-To get OpenJDK 7 u131 in Ubuntu 16.04 on x86 you can use the *experimental* debian packages:
+To get OpenJDK 7 u131 in Ubuntu 16.04 on x86 you can use the following debian packages:
 
 ``` shell
 cd /tmp
 
-wget http://snapshot.debian.org/archive/debian/20170522T033408Z/pool/main/o/openjdk-7/openjdk-7-jdk_7u131-2.6.9-3_amd64.deb
-wget http://snapshot.debian.org/archive/debian/20170522T033408Z/pool/main/o/openjdk-7/openjdk-7-jre_7u131-2.6.9-3_amd64.deb
-wget http://snapshot.debian.org/archive/debian/20170522T033408Z/pool/main/o/openjdk-7/openjdk-7-jre-headless_7u131-2.6.9-3_amd64.deb
+export ARCH=amd64 # or arm64
 
-wget http://ftp.uk.debian.org/debian/pool/main/libj/libjpeg-turbo/libjpeg62-turbo_1.5.1-2_amd64.deb
-sudo dpkg -i openjdk-7-jdk_7u131-2.6.9-3_amd64.deb openjdk-7-jre_7u131-2.6.9-3_amd64.deb openjdk-7-jre-headless_7u131-2.6.9-3_amd64.deb libjpeg62-turbo_1.5.1-2_amd64.deb
+wget http://snapshot.debian.org/archive/debian/20170522T033408Z/pool/main/o/openjdk-7/openjdk-7-jdk_7u131-2.6.9-3_$ARCH.deb
+wget http://snapshot.debian.org/archive/debian/20170522T033408Z/pool/main/o/openjdk-7/openjdk-7-jre_7u131-2.6.9-3_$ARCH.deb
+wget http://snapshot.debian.org/archive/debian/20170522T033408Z/pool/main/o/openjdk-7/openjdk-7-jre-headless_7u131-2.6.9-3_$ARCH.deb
+wget http://snapshot.debian.org/archive/debian/20170522T033408Z/pool/main/o/openjdk-7/openjdk-7-dbg_7u131-2.6.9-3_$ARCH.deb
+
+wget http://ftp.uk.debian.org/debian/pool/main/libj/libjpeg-turbo/libjpeg62-turbo_1.5.1-2_$ARCH.deb
+sudo dpkg -i openjdk-7-jdk_7u131-2.6.9-3_$ARCH.deb openjdk-7-jre_7u131-2.6.9-3_$ARCH.deb openjdk-7-jre-headless_7u131-2.6.9-3_$ARCH.deb openjdk-7-dbg_7u131-2.6.9-3_$ARCH.deb libjpeg62-turbo_1.5.1-2_$ARCH.deb
 sudo apt-get install -f
 ```
 
@@ -58,7 +61,7 @@ the file system in sibling directories, for example
 
 2. Define the JDK to be used:
 
-        export JAVA_HOME=/usr/lib/jvm/java-7-openjdk-amd64
+        export JAVA_HOME=/usr/lib/jvm/java-7-openjdk-$ARCH
 
 3. Define `MAXINE_HOME`:
 
