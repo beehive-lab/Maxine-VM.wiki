@@ -6,23 +6,26 @@ Maxine is being developed and tested on the following configurations:
 
 | Architecture | OS           | Java                       | MaxineVM Version         |
 | ------------ | ------------ | -------------------------- | ------------------------ |
-| X86          | Ubuntu 16.04 | OpenJDK 7 u131 and 8 u 151 | 2.3.0                    |
+| X86          | Ubuntu 16.04/18.04 | OpenJDK 7 u151 and 8u151   | 2.4.0                    |
+| Aarch64      | Ubuntu 16.04 | OpenJDK 7 u151 and 8u151   | 2.4.0                    |
 | ARMv7        | Ubuntu 16.04 | OpenJDK 7 u131             | 2.3.0                    |
 
-To get OpenJDK 7 u131 in Ubuntu 16.04 on x86 you can use the following debian packages:
+To get OpenJDK 7 u151 in Ubuntu 16.04 on x86 you can use the following debian packages:
 
 ``` shell
 cd /tmp
 
-export ARCH=amd64 # or arm64
+export ARCH=amd64                      # or arm64
+export VERSION=7u151-2.6.11-3          # or 8u151-b12-1
+export JAVA=openjdk-7                  # or openjdk-8
+export BASE_URL=http://snapshot.debian.org/archive/debian/20171124T100538Z
 
-wget http://snapshot.debian.org/archive/debian/20170522T033408Z/pool/main/o/openjdk-7/openjdk-7-jdk_7u131-2.6.9-3_$ARCH.deb
-wget http://snapshot.debian.org/archive/debian/20170522T033408Z/pool/main/o/openjdk-7/openjdk-7-jre_7u131-2.6.9-3_$ARCH.deb
-wget http://snapshot.debian.org/archive/debian/20170522T033408Z/pool/main/o/openjdk-7/openjdk-7-jre-headless_7u131-2.6.9-3_$ARCH.deb
-wget http://snapshot.debian.org/archive/debian/20170522T033408Z/pool/main/o/openjdk-7/openjdk-7-dbg_7u131-2.6.9-3_$ARCH.deb
+for package in jre jre-headless jdk dbg; do
+wget ${BASE_URL}/pool/main/o/${JAVA}/${JAVA}-${package}_${VERSION}_${ARCH}.deb
+done
 
-wget http://ftp.uk.debian.org/debian/pool/main/libj/libjpeg-turbo/libjpeg62-turbo_1.5.1-2_$ARCH.deb
-sudo dpkg -i openjdk-7-jdk_7u131-2.6.9-3_$ARCH.deb openjdk-7-jre_7u131-2.6.9-3_$ARCH.deb openjdk-7-jre-headless_7u131-2.6.9-3_$ARCH.deb openjdk-7-dbg_7u131-2.6.9-3_$ARCH.deb libjpeg62-turbo_1.5.1-2_$ARCH.deb
+wget http://ftp.uk.debian.org/debian/pool/main/libj/libjpeg-turbo/libjpeg62-turbo_1.5.1-2_${ARCH}.deb
+sudo dpkg -i ${JAVA}-jdk_${VERSION}_${ARCH}.deb ${JAVA}-jre_${VERSION}_${ARCH}.deb ${JAVA}-jre-headless_${VERSION}_${ARCH}.deb ${JAVA}-dbg_${VERSION}_${ARCH}.deb libjpeg62-turbo_1.5.1-2_${ARCH}.deb
 sudo apt-get install -f
 ```
 
@@ -32,7 +35,8 @@ The table below shows the JDK version required to build each version of MaxineVM
 
 | MaxineVM Version | Java Version              |
 | ---------------- | ------------------------- |
-| >= 2.2           | Open JDK 7 u131 or 8 u151 |
+| >= 2.4.0         | Open JDK 7 u151 or 8 u151 |
+| 2.2 - 2.3.0      | Open JDK 7 u131 or 8 u151 |
 | 2.1.1            | Open JDK 7 u131           |
 | 2.0 - 2.1.0      | Oracle JDK 7 u25          |
 | < 2.0            | Oracle JDK 7 u6           |
